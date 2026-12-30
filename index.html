@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F8F3">
+  <title>DCA &amp; Compound Interest Calculator — Weekly, Biweekly or Monthly Investing | CompoundSeed</title>
+  <meta name="description" content="Free DCA (dollar-cost averaging) and compound interest growth calculator. Enter a lump sum, weekly, biweekly or monthly contributions, an editable annual return, years, compounding frequency, dividend reinvestment and inflation to see your projected balance, real purchasing power, a year-by-year growth table and chart. Download CSV.">
+  <meta name="keywords" content="dca calculator, dollar cost averaging calculator, compound interest calculator, dividend reinvestment calculator, drip calculator, weekly investing calculator, biweekly investment calculator, monthly investment calculator, compound growth calculator, investment growth chart, inflation adjusted return calculator, compoundseed">
+  <meta name="author" content="CompoundSeed">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/dca-compound-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CompoundSeed">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="DCA &amp; Compound Interest Calculator | CompoundSeed">
+  <meta property="og:description" content="Lump sum + weekly, biweekly or monthly contributions, editable return, compounding frequency, dividend reinvestment and inflation — see the year-by-year growth chart, table and CSV.">
+  <meta property="og:url" content="https://koreansumilim.github.io/dca-compound-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/dca-compound-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CompoundSeed — DCA and compound interest growth calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DCA &amp; Compound Interest Calculator | CompoundSeed">
+  <meta name="twitter:description" content="See what steady weekly, biweekly or monthly investing grows into — nominal and inflation-adjusted, with chart, table and CSV.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/dca-compound-calc/previews/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CompoundSeed — DCA & Compound Interest Growth Calculator",
+    "url": "https://koreansumilim.github.io/dca-compound-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Project dollar-cost averaging (DCA) and compound growth from a lump sum plus weekly, biweekly or monthly contributions. Editable annual return, compounding frequency, dividend reinvestment and inflation-adjusted purchasing power, with a year-by-year growth chart, table and CSV export.",
+    "featureList": [
+      "Lump sum + weekly, biweekly or monthly recurring contributions",
+      "Editable annual return and compounding frequency (annual to daily)",
+      "Dividend reinvestment toggle (reinvest or take dividends as cash)",
+      "Inflation-adjusted 'today's dollars' value",
+      "Year-by-year stacked growth chart and table",
+      "CSV export, copy summary and local save"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is DCA (dollar-cost averaging)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dollar-cost averaging means investing a fixed amount on a regular schedule — weekly, every two weeks or monthly — instead of trying to time the market. You buy more units when prices are low and fewer when they are high, which smooths your average cost. CompoundSeed projects the growth of that schedule using a constant expected annual return you choose, so you can compare contribution sizes, frequencies and time horizons."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does this calculator compound contributions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The annual return you enter is divided by the compounding frequency you select (annually, quarterly, monthly, weekly or daily). Each contribution period earns the equivalent periodic rate, calculated as (1 + r ÷ m)^(m ÷ f) − 1, where r is the annual return, m is the compounding frequency per year and f is the contribution frequency per year. Contributions are added at the end of each period. With the default example — $5,000 to start, $500 a month for 20 years at 8% compounded monthly — the projected balance is $319,144, of which $125,000 is money you contributed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the dividend reinvestment (DRIP) toggle change?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When dividend reinvestment is on, the full expected annual return stays invested and compounds — this is the standard total-return assumption. When it is off, the dividend yield you enter (default 1.5%) is paid out as cash and not reinvested; only the remaining price return, annual return minus dividend yield, keeps compounding. The cash dividends accumulate separately and are shown as part of your ending total, but they do not earn further growth in this model."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the inflation-adjusted value calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 'In today's dollars' figure divides the projected nominal balance by (1 + inflation)^years. With 2.5% inflation over 20 years, $319,144 nominal is worth about $194,764 in today's purchasing power. This is a simple purchasing-power adjustment and does not model changing contribution amounts or wage growth over time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What annual return should I enter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The field is editable on purpose — this is your assumption, not a promise. Long-run U.S. stock market returns have historically averaged roughly 9–10% per year before inflation (about 7% after inflation), but returns vary widely by decade and by asset mix, and past performance does not guarantee future results. Many people model a conservative 5–7% as well as an optimistic 8–10%. Bond-heavy or cash-heavy portfolios usually use lower numbers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do weekly, biweekly and monthly results differ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Contributing more often puts money in slightly earlier, so it compounds for a little longer. The gap is small but real: a weekly schedule invests 52 times a year instead of 12, and every early dollar has more time to grow. Use the Weekly / Every 2 weeks / Monthly buttons to compare the same total annual amount across frequencies."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this include taxes, fees or fund expense ratios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. CompoundSeed is a pre-tax, pre-fee projection: it does not subtract brokerage fees, fund expense ratios, taxes on dividends or capital gains, or transaction costs. Real-world results will be lower by those amounts. Enter a lower expected annual return if you want to approximate fees and taxes in one step (for example, 8% gross ≈ 7.3% net of a 0.7% fee and drag)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this a prediction or financial advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Neither. CompoundSeed is an educational projection based on inputs you choose and a fixed rate of return that does not exist in reality — real markets rise and fall. It is not financial, tax or investment advice. Before acting on any number here, consider your own goals, risk tolerance and time horizon, and talk to a licensed advisor if needed."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      --bg:#F6F8F3; --paper:#FFFFFF; --ink:#27263F; --muted:#6E6C85; --line:#E4E1EF; --line2:#EFEDF6;
+      --lav:#6F5FD1; --lav-deep:#5142A8; --lav-soft:#E9E3FB; --mint:#5BAE98; --mint-soft:#D9F0E6;
+      --mint-ink:#1F5A4C; --butter:#F4D98B; --butter-soft:#FBF1D2; --coral:#E79B7C; --coral-soft:#FBE3D8;
+      --danger:#B4513E; --radius:24px; --radius-sm:14px; --shadow:0 14px 34px rgba(79,66,168,.08);
+      --font:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+      --display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    }
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;font-family:var(--font);color:var(--ink);line-height:1.55;background:
+      radial-gradient(circle at 96% 2%,rgba(233,227,251,.9),transparent 30%),
+      radial-gradient(circle at 2% 22%,rgba(217,240,230,.9),transparent 30%),var(--bg)}
+    a{color:var(--lav-deep)}
+    button,input,select{font:inherit}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .wrap{width:min(1140px,100% - 40px);margin:0 auto}
+
+    /* header */
+    header.top{padding:22px 0 4px}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .brand strong{display:block;font-family:var(--display);font-size:1.34rem;letter-spacing:-.01em;line-height:1.1}
+    .brand small{display:block;font-size:.76rem;color:var(--muted)}
+    .top-chip{font-size:.78rem;font-weight:700;color:var(--lav-deep);background:var(--lav-soft);border-radius:999px;padding:6px 13px;white-space:nowrap}
+
+    /* hero */
+    .hero{padding:34px 0 22px;max-width:860px}
+    .hero .kicker{display:inline-block;margin:0 0 12px;font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-ink);background:var(--mint-soft);padding:5px 12px;border-radius:999px}
+    .hero h1{margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.12;letter-spacing:-.02em}
+    .hero h1 em{font-style:italic;color:var(--lav-deep)}
+    .hero p.sub{margin:0 0 16px;color:var(--muted);font-size:1.02rem;max-width:740px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{font-size:.79rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+    .chip b{color:var(--lav-deep);margin-right:4px}
+
+    /* dashboard layout */
+    .dash{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px}
+    .panel{min-width:0}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .controls{padding:22px 22px 18px;position:sticky;top:16px}
+    .controls h2,.results h2,.section h2{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+    .controls h2{font-size:1.2rem;margin-bottom:4px}
+    .controls .lead{margin:0 0 14px;font-size:.82rem;color:var(--muted)}
+    .field{margin-bottom:14px}
+    .field label,.field .lbl{display:block;font-size:.8rem;font-weight:700;color:#3F3D5C;margin-bottom:6px}
+    .field .hint{display:block;margin-top:6px;font-size:.74rem;color:var(--muted);font-weight:400}
+    .inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#FCFBF8;overflow:hidden}
+    .inp:focus-within{outline:3px solid rgba(111,95,209,.25);border-color:var(--lav)}
+    .inp .pre,.inp .post{padding:0 10px;font-weight:800;color:var(--lav-deep);font-size:.9rem;background:var(--lav-soft);align-self:stretch;display:flex;align-items:center}
+    .inp .pre{border-right:1px solid var(--line)}
+    .inp .post{border-left:1px solid var(--line);background:var(--mint-soft);color:var(--mint-ink)}
+    .inp input{flex:1;min-width:0;border:0;background:transparent;padding:11px 10px;font-size:1rem;font-weight:700;color:var(--ink)}
+    .inp input:focus{outline:none}
+    .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--line2);padding:5px;border-radius:14px}
+    .seg button{border:0;background:transparent;border-radius:10px;padding:9px 2px;font-size:.78rem;font-weight:800;color:var(--muted);cursor:pointer;min-width:0}
+    .seg button.on{background:var(--paper);color:var(--lav-deep);box-shadow:0 2px 8px rgba(79,66,168,.14)}
+    select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#FCFBF8;font-weight:700;color:var(--ink)}
+    select:focus{outline:3px solid rgba(111,95,209,.25);border-color:var(--lav)}
+    .slider-row{display:flex;align-items:center;gap:12px}
+    input[type=range]{flex:1;min-width:0;accent-color:var(--lav);height:28px}
+    .slider-val{flex:0 0 auto;min-width:66px;text-align:center;font-weight:900;font-size:1.08rem;color:var(--lav-deep);background:var(--lav-soft);border-radius:10px;padding:4px 8px}
+    .toggle{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.84rem;font-weight:700;color:#3F3D5C;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:#FCFBF8}
+    .toggle input{width:18px;height:18px;accent-color:var(--lav)}
+    .toggle:has(input:checked){background:var(--mint-soft);border-color:#BFE1D3}
+    .field.disabled{opacity:.55}
+    .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:16px}
+    .btn{border:0;cursor:pointer;border-radius:13px;padding:11px 14px;font-weight:800;font-size:.84rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+    .btn.primary{background:var(--lav);color:#fff}
+    .btn.primary:hover{background:var(--lav-deep)}
+    .btn.ghost{background:transparent;color:var(--lav-deep);border:1.5px solid #CFC7EE}
+    .btn.ghost:hover{background:var(--lav-soft)}
+    .btn.wide{grid-column:1 / -1}
+    .privacy{margin:10px 0 0;font-size:.72rem;color:var(--muted);text-align:center}
+
+    /* results */
+    .results{padding:22px 24px 20px;min-width:0}
+    .kpi-top{background:linear-gradient(135deg,#F1ECFD 0%,#E4F5EE 100%);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+    .kpi-top .k{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lav-deep)}
+    .kpi-top .big{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .kpi-top .sub{font-size:.82rem;color:var(--muted);margin-top:4px}
+    .kpi-top .badge{font-size:.76rem;font-weight:800;color:var(--mint-ink);background:#fff;border:1px solid #C7E5D9;border-radius:999px;padding:6px 11px;white-space:nowrap}
+    .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+    .tile{border:1px solid var(--line);border-radius:16px;padding:12px 13px;background:#FCFBF8;min-width:0}
+    .tile .t{font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+    .tile .v{font-size:1.22rem;font-weight:900;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tile .s{font-size:.7rem;color:var(--muted);margin-top:2px}
+    .tile.t-contrib .v{color:var(--mint-ink)}
+    .tile.t-growth .v{color:var(--lav-deep)}
+    .tile.t-real .v{color:#8A6420}
+    .tile.t-ear .v{color:var(--ink)}
+
+    .chart-card{margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:14px 14px 8px;background:#FCFBFF}
+    .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .chart-head h3{margin:0;font-size:.95rem}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;color:var(--muted)}
+    .legend span{display:inline-flex;align-items:center;gap:5px}
+    .legend i{display:inline-block;width:11px;height:11px;border-radius:3px}
+    .legend i.lg-contrib{background:#8FD3BE}
+    .legend i.lg-growth{background:#9C8BE8}
+    .legend i.lg-real{width:16px;height:0;border-top:2px dashed var(--ink);border-radius:0}
+    svg#growth-chart{display:block;width:100%;height:auto;overflow:visible}
+    .chart-note{margin:2px 0 6px;font-size:.72rem;color:var(--muted)}
+
+    .table-wrap{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .table-title{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:var(--lav-soft);font-size:.84rem;font-weight:800;color:var(--lav-deep)}
+    .table-title small{font-weight:600;color:var(--muted)}
+    .table-scroll{max-height:330px;overflow:auto}
+    table#yearly-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+    #yearly-table th,#yearly-table td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
+    #yearly-table th{position:sticky;top:0;background:#FCFBFF;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;z-index:1}
+    #yearly-table th:first-child,#yearly-table td:first-child{text-align:left}
+    #yearly-table td.g{color:var(--lav-deep);font-weight:700}
+    #yearly-table tfoot td{border-top:2px solid var(--line);font-weight:900;background:#F8F5FF;position:sticky;bottom:0}
+    #yearly-table tfoot td:first-child{text-align:left}
+
+    /* affiliate inset */
+    .inset{margin-top:18px;background:var(--butter-soft);border:1px solid #ECDCAA;border-radius:20px;padding:18px 20px}
+    .inset .k{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8A6420}
+    .inset h3{margin:4px 0 6px;font-family:var(--display);font-size:1.18rem;letter-spacing:-.01em}
+    .inset p{margin:0 0 10px;font-size:.86rem;color:#5A4B25}
+    .inset .cta{display:inline-block;background:#8A6420;color:#fff;text-decoration:none;font-weight:800;font-size:.84rem;padding:10px 16px;border-radius:12px}
+    .inset .cta:hover{background:#6E4E15}
+    .disc{font-size:11px;color:#8b8b8b;margin:8px 0 0}
+
+    /* own product card */
+    .promo{margin-top:18px;background:linear-gradient(120deg,#EEE9FC,#E4F5EE);border:1px solid var(--line);border-radius:24px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .promo .pb{display:inline-block;font-size:.72rem;font-weight:800;color:var(--lav-deep);background:#fff;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+    .promo h2{margin:0 0 6px;font-family:var(--display);font-size:1.24rem}
+    .promo p{margin:0 0 6px;font-size:.86rem;color:var(--muted);max-width:640px}
+    .promo .fine{font-size:.74rem;color:var(--muted)}
+    .promo a.buy{flex:0 0 auto;background:var(--lav);color:#fff;text-decoration:none;font-weight:800;font-size:.86rem;padding:12px 18px;border-radius:14px}
+    .promo a.buy:hover{background:var(--lav-deep)}
+
+    /* sections */
+    .section{margin-top:34px}
+    .section h2{font-size:1.5rem;margin-bottom:12px}
+    .faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px}
+    .faq summary{cursor:pointer;padding:13px 24px 13px 0;font-weight:800;font-size:.9rem;list-style:none;position:relative}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"+";position:absolute;right:2px;top:10px;color:var(--lav);font-size:1.2rem;font-weight:700}
+    .faq details[open] summary::after{content:"−"}
+    .faq details p{margin:0 0 13px;font-size:.85rem;color:#4A4863}
+    .formula{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:.84rem;color:#4A4863;line-height:1.8}
+    .formula strong{color:var(--ink)}
+    .formula code{background:var(--lav-soft);border-radius:6px;padding:1px 6px;font-size:.8rem}
+    .formula a{color:var(--lav-deep)}
+
+    footer{margin-top:38px;padding:26px 0 40px;border-top:1px solid var(--line);background:rgba(255,255,255,.55)}
+    .foot-inner{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--muted)}
+    .foot-inner b{color:var(--ink);font-family:var(--display);font-size:1rem}
+    .a2hs-slot{margin-top:8px}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.84rem;font-weight:700;z-index:60;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+    [hidden]{display:none!important}
+
+    @media(max-width:960px){
+      .dash{grid-template-columns:minmax(0,1fr)}
+      .controls{position:static}
+      .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:520px){
+      .wrap{width:min(1140px,100% - 28px)}
+      .controls,.results{padding:18px 16px}
+      .tile .v{font-size:1.06rem}
+      .top-chip{white-space:normal}
+      .promo{padding:18px 16px}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="CompoundSeed home">
+        <svg viewBox="0 0 64 64" width="40" height="40" role="img" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#D9F0E6"/>
+          <path d="M32 52V30" stroke="#1F5A4C" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M32 34c-10 0-15-6-15-15 10 0 15 6 15 15z" fill="#8FD3BE" stroke="#1F5A4C" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M32 28c0-10 5-15 15-15 0 10-5 15-15 15z" fill="#9C8BE8" stroke="#5142A8" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="32" cy="52" r="4" fill="#F4D98B" stroke="#8A6420" stroke-width="2"/>
+        </svg>
+        <span><strong>CompoundSeed</strong><small>DCA &amp; compound growth calculator</small></span>
+      </a>
+      <span class="top-chip">Editable return · inflation view · CSV</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="kicker">Dollar-cost averaging · compound interest</p>
+      <h1 id="heroTitle">Small deposits. Long runway. <em>Watch them compound.</em></h1>
+      <p class="sub">Start with a lump sum, add weekly, biweekly or monthly contributions, and pick your own expected return. CompoundSeed shows the projected balance, how much of it is growth, what it is worth in <strong>today's dollars</strong>, and a year-by-year chart &amp; table you can download.</p>
+      <div class="chips">
+        <span class="chip"><b>Weekly</b> / biweekly / monthly</span>
+        <span class="chip"><b>DRIP</b> on or off</span>
+        <span class="chip"><b>Inflation</b> adjusted</span>
+        <span class="chip"><b>100%</b> in your browser</span>
+      </div>
+    </section>
+
+    <div class="dash" id="calc">
+      <!-- Controls -->
+      <section class="panel controls" aria-labelledby="controlsTitle">
+        <h2 id="controlsTitle">Your plan</h2>
+        <p class="lead">Change any number — results update as you type.</p>
+
+        <div class="field">
+          <label for="in-initial">Starting lump sum</label>
+          <div class="inp"><span class="pre">$</span><input id="in-initial" type="number" inputmode="decimal" min="0" max="100000000" step="500" value="5000"></div>
+        </div>
+
+        <div class="field">
+          <label for="in-contribution">Recurring contribution</label>
+          <div class="inp"><span class="pre">$</span><input id="in-contribution" type="number" inputmode="decimal" min="0" max="1000000" step="50" value="500"></div>
+          <label class="lbl" id="freq-lbl" style="margin-top:10px">Contribution frequency</label>
+          <div class="seg" id="freq-seg" role="group" aria-labelledby="freq-lbl">
+            <button type="button" data-freq="52">Weekly</button>
+            <button type="button" data-freq="26">Every 2 wks</button>
+            <button type="button" data-freq="12" class="on">Monthly</button>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="in-return">Annual return</label>
+            <div class="inp"><input id="in-return" type="number" inputmode="decimal" min="-20" max="40" step="0.1" value="8"><span class="post">%</span></div>
+          </div>
+          <div class="field">
+            <label for="in-inflation">Inflation</label>
+            <div class="inp"><input id="in-inflation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.5"><span class="post">%</span></div>
+          </div>
+        </div>
+        <p class="hint" style="margin:-8px 0 14px;font-size:.73rem;color:var(--muted)">The return is your own assumption (long-run U.S. stocks ≈ 9–10% nominal, ~7% after inflation). Not a promise.</p>
+
+        <div class="field">
+          <label for="in-years">Years invested</label>
+          <div class="slider-row">
+            <input id="in-years" type="range" min="1" max="40" step="1" value="20" aria-describedby="years-out">
+            <output class="slider-val" id="years-out" for="in-years">20 yrs</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="in-compound">Compounding frequency</label>
+          <select id="in-compound">
+            <option value="12" selected>Monthly (12×/yr)</option>
+            <option value="4">Quarterly (4×/yr)</option>
+            <option value="52">Weekly (52×/yr)</option>
+            <option value="365">Daily (365×/yr)</option>
+            <option value="1">Annually (1×/yr)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="toggle" for="in-reinvest">
+            <input type="checkbox" id="in-reinvest" checked>
+            <span>Reinvest dividends (DRIP)</span>
+          </label>
+        </div>
+
+        <div class="field" id="yield-field">
+          <label for="in-yield">Dividend yield <span style="font-weight:400;color:var(--muted)">(only used when dividends are taken as cash)</span></label>
+          <div class="inp"><input id="in-yield" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="1.5"><span class="post">%</span></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary wide" id="btn-csv">⬇ Download CSV</button>
+          <button type="button" class="btn ghost" id="btn-copy">Copy summary</button>
+          <button type="button" class="btn ghost" id="btn-reset">Reset</button>
+        </div>
+        <p class="privacy">No signup. Inputs are saved only in this browser (localStorage) and never uploaded.</p>
+      </section>
+
+      <!-- Results -->
+      <section class="panel results" aria-labelledby="resultsTitle">
+        <h2 id="resultsTitle" class="sr-only">Projected growth</h2>
+        <div class="kpi-top" aria-live="polite">
+          <div>
+            <div class="k" id="kpi-ending-label">Projected balance at year 20</div>
+            <div class="big" id="kpi-ending">$0</div>
+            <div class="sub" id="kpi-ending-sub">—</div>
+          </div>
+          <span class="badge" id="kpi-badge">—</span>
+        </div>
+
+        <div class="tiles">
+          <div class="tile t-contrib">
+            <div class="t">Total contributed</div>
+            <div class="v" id="kpi-contrib">$0</div>
+            <div class="s" id="kpi-contrib-sub">—</div>
+          </div>
+          <div class="tile t-growth">
+            <div class="t">Investment growth</div>
+            <div class="v" id="kpi-growth">$0</div>
+            <div class="s" id="kpi-growth-sub">—</div>
+          </div>
+          <div class="tile t-real">
+            <div class="t">In today's dollars</div>
+            <div class="v" id="kpi-real">$0</div>
+            <div class="s" id="kpi-real-sub">—</div>
+          </div>
+          <div class="tile t-ear">
+            <div class="t">Effective annual rate</div>
+            <div class="v" id="kpi-ear">0.00%</div>
+            <div class="s" id="kpi-ear-sub">—</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Year-by-year growth</h3>
+            <div class="legend" aria-hidden="true">
+              <span><i class="lg-contrib"></i>Contributions</span>
+              <span><i class="lg-growth"></i>Growth</span>
+              <span><i class="lg-real"></i>Today's dollars</span>
+            </div>
+          </div>
+          <svg id="growth-chart" viewBox="0 0 760 320" role="img" aria-label="Stacked bar chart of cumulative contributions and investment growth by year, with inflation-adjusted value line"></svg>
+          <p class="chart-note" id="chart-note">Stacked bars show cumulative contributions plus cumulative growth; the dashed line is the same balance in today's dollars.</p>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-title"><span>Year-by-year table</span><small id="table-sub">—</small></div>
+          <div class="table-scroll">
+            <table id="yearly-table">
+              <thead>
+                <tr><th scope="col">Year</th><th scope="col">Contributed (yr)</th><th scope="col">Growth (yr)</th><th scope="col">Ending balance</th><th scope="col">In today's $</th></tr>
+              </thead>
+              <tbody id="yearly-body"></tbody>
+              <tfoot id="yearly-foot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Editor tip inset (affiliate) -->
+    <aside class="inset" id="vidiq-inset" aria-label="Editor tip — vidIQ">
+      <div class="k">Editor tip · earn more to invest</div>
+      <h3>Your contribution rate matters more than any market call.</h3>
+      <p>If you create videos about money, investing or your build-in-public journey, a bigger audience is the easiest raise you'll ever get. <a id="vidiq-link" href="https://vidiq.com/tubeledger" target="_blank" rel="sponsored noopener">vidIQ</a> shows what's working on YouTube — titles, keywords and competitor ideas — so your next upload actually gets watched. The free extension works right inside YouTube Studio.</p>
+      <a class="cta" id="vidiq-cta" href="https://vidiq.com/tubeledger" target="_blank" rel="sponsored noopener">Try vidIQ free →</a>
+      <p class="disc">Affiliate link — we may earn a commission at no extra cost to you.</p>
+    </aside>
+
+    <!-- Own product card -->
+    <section class="promo" id="shopwidget-card" aria-label="ShopWidget Pack">
+      <div>
+        <span class="pb">Our own product · one-time $12</span>
+        <h2>ShopWidget Pack — 5 copy-paste widgets for your shop site</h2>
+        <p>Building a store or a landing page next to your portfolio? Grab our $12 pack of ready-made widgets — countdown timer, bundle builder, trust badges and more — and paste them into any HTML site with no app and no monthly fee.</p>
+        <div class="fine">Sold by us on Gumroad · single payment · instant download</div>
+      </div>
+      <a class="buy" id="shopwidget-link" href="https://standby76.gumroad.com/l/shop-widgets-pack" target="_blank" rel="noopener">Get ShopWidget Pack — $12 →</a>
+    </section>
+  </main>
+
+  <section class="section wrap faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">DCA &amp; compound growth FAQ</h2>
+    <details open><summary>What is DCA (dollar-cost averaging)?</summary><p>Dollar-cost averaging means investing a fixed amount on a regular schedule — weekly, every two weeks or monthly — instead of trying to time the market. You buy more units when prices are low and fewer when they are high, which smooths your average cost. CompoundSeed projects the growth of that schedule using a constant expected annual return you choose, so you can compare contribution sizes, frequencies and time horizons.</p></details>
+    <details><summary>How does this calculator compound contributions?</summary><p>The annual return you enter is divided by the compounding frequency you select (annually, quarterly, monthly, weekly or daily). Each contribution period earns the equivalent periodic rate, calculated as (1 + r ÷ m)^(m ÷ f) − 1, where r is the annual return, m is the compounding frequency per year and f is the contribution frequency per year. Contributions are added at the end of each period. With the default example — $5,000 to start, $500 a month for 20 years at 8% compounded monthly — the projected balance is $319,144, of which $125,000 is money you contributed.</p></details>
+    <details><summary>What does the dividend reinvestment (DRIP) toggle change?</summary><p>When dividend reinvestment is on, the full expected annual return stays invested and compounds — this is the standard total-return assumption. When it is off, the dividend yield you enter (default 1.5%) is paid out as cash and not reinvested; only the remaining price return, annual return minus dividend yield, keeps compounding. The cash dividends accumulate separately and are shown as part of your ending total, but they do not earn further growth in this model.</p></details>
+    <details><summary>How is the inflation-adjusted value calculated?</summary><p>The "In today's dollars" figure divides the projected nominal balance by (1 + inflation)^years. With 2.5% inflation over 20 years, $319,144 nominal is worth about $194,764 in today's purchasing power. This is a simple purchasing-power adjustment and does not model changing contribution amounts or wage growth over time.</p></details>
+    <details><summary>What annual return should I enter?</summary><p>The field is editable on purpose — this is your assumption, not a promise. Long-run U.S. stock market returns have historically averaged roughly 9–10% per year before inflation (about 7% after inflation), but returns vary widely by decade and by asset mix, and past performance does not guarantee future results. Many people model a conservative 5–7% as well as an optimistic 8–10%. Bond-heavy or cash-heavy portfolios usually use lower numbers.</p></details>
+    <details><summary>Why do weekly, biweekly and monthly results differ?</summary><p>Contributing more often puts money in slightly earlier, so it compounds for a little longer. The gap is small but real: a weekly schedule invests 52 times a year instead of 12, and every early dollar has more time to grow. Use the Weekly / Every 2 weeks / Monthly buttons to compare the same total annual amount across frequencies.</p></details>
+    <details><summary>Does this include taxes, fees or fund expense ratios?</summary><p>No. CompoundSeed is a pre-tax, pre-fee projection: it does not subtract brokerage fees, fund expense ratios, taxes on dividends or capital gains, or transaction costs. Real-world results will be lower by those amounts. Enter a lower expected annual return if you want to approximate fees and taxes in one step (for example, 8% gross ≈ 7.3% net of a 0.7% fee and drag).</p></details>
+    <details><summary>Is this a prediction or financial advice?</summary><p>Neither. CompoundSeed is an educational projection based on inputs you choose and a fixed rate of return that does not exist in reality — real markets rise and fall. It is not financial, tax or investment advice. Before acting on any number here, consider your own goals, risk tolerance and time horizon, and talk to a licensed advisor if needed.</p></details>
+  </section>
+
+  <section class="section wrap" aria-labelledby="notes-title">
+    <h2 id="notes-title">Formulas &amp; assumptions</h2>
+    <div class="formula">
+      <p style="margin:0 0 6px"><strong>Periodic growth rate</strong> = <code>(1 + r ÷ m)^(m ÷ f) − 1</code>, where r = annual return, m = compounding periods per year, f = contribution periods per year.</p>
+      <p style="margin:0 0 6px"><strong>Balance each period</strong> = previous balance × (1 + periodic rate) + contribution (added at the end of the period). With DRIP off, growth splits into price return (r − dividend yield) that compounds and dividend yield (y) that is paid out as cash.</p>
+      <p style="margin:0 0 6px"><strong>Projected balance</strong> = final invested balance + cash dividends (if DRIP is off). For DRIP on and end-of-period contributions: <code>FV = P₀(1+g)ⁿ + C × ((1+g)ⁿ − 1) ÷ g</code>, n = f × years.</p>
+      <p style="margin:0 0 6px"><strong>In today's dollars</strong> = projected balance ÷ (1 + inflation)^years.</p>
+      <p style="margin:0"><strong>Assumptions</strong>: constant annual return for the whole period, contributions at end of each period, no fees, no taxes, no missed contributions, dividends paid on the starting balance of each period when DRIP is off. Real markets do not deliver a smooth return — use this for planning ranges, not forecasts. This is not financial advice.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <b>CompoundSeed</b>
+      <span>DCA &amp; compound interest growth calculator — projections only, not financial advice. No fees or taxes included.</span>
+      <span>Last reviewed 2026-12-31 · Inputs stay in this browser only (localStorage) · Nothing is uploaded.</span>
+      <div class="a2hs-slot" data-a2hs data-a2hs-lang="en"></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+  (function(){
+    'use strict';
+    var KEY = 'compoundseed.v1.state';
+
+    window.SITE_CONFIG = {
+      analytics: { goatcounter: { enabled: true, siteCode: 'koreansumilim' } },
+      monetization: {
+        ownProductCard: { enabled: true, url: 'https://standby76.gumroad.com/l/shop-widgets-pack' },
+        affiliateCard: { enabled: true, url: 'https://vidiq.com/tubeledger', rel: 'sponsored noopener' },
+        coupang: { enabled: false }
+      }
+    };
+
+    var FREQS = [52, 26, 12];
+    var COMPOUNDS = [1, 4, 12, 52, 365];
+    var DEFAULTS = { initial: 5000, contribution: 500, frequency: 12, annualReturn: 8, years: 20, compound: 12, reinvest: true, dividendYield: 1.5, inflation: 2.5 };
+    var state = load();
+
+    function $(id){ return document.getElementById(id); }
+    function num(v, d){ var n = parseFloat(v); return isFinite(n) ? n : (d || 0); }
+    function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+    function usd(n, dec){
+      if(n === null || !isFinite(n)) return '—';
+      var d = dec === undefined ? 0 : dec;
+      var neg = n < 0;
+      var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      return (neg ? '−$' : '$') + s;
+    }
+    function usd0(n){ return usd(Math.round(n), 0); }
+    function pct(n, d){ d = d === undefined ? 2 : d; return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d) + '%'; }
+    function compact(n){
+      if(n >= 1e9) return '$' + (n / 1e9).toFixed(1) + 'B';
+      if(n >= 1e6) return '$' + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M';
+      if(n >= 1e3) return '$' + (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'k';
+      return '$' + Math.round(n);
+    }
+    function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+    function load(){
+      try{
+        var raw = localStorage.getItem(KEY);
+        if(!raw) return clone(DEFAULTS);
+        var o = JSON.parse(raw) || {};
+        var s = clone(DEFAULTS);
+        ['initial','contribution','annualReturn','years','dividendYield','inflation'].forEach(function(k){
+          if(Object.prototype.hasOwnProperty.call(o, k) && isFinite(parseFloat(o[k]))) s[k] = parseFloat(o[k]);
+        });
+        s.years = clamp(Math.round(s.years), 1, 40);
+        s.annualReturn = clamp(s.annualReturn, -20, 40);
+        s.inflation = clamp(s.inflation, 0, 20);
+        s.dividendYield = clamp(s.dividendYield, 0, 20);
+        s.initial = Math.max(0, s.initial);
+        s.contribution = Math.max(0, s.contribution);
+        s.frequency = FREQS.indexOf(parseInt(o.frequency, 10)) >= 0 ? parseInt(o.frequency, 10) : 12;
+        s.compound = COMPOUNDS.indexOf(parseInt(o.compound, 10)) >= 0 ? parseInt(o.compound, 10) : 12;
+        s.reinvest = !(o.reinvest === false);
+        return s;
+      }catch(e){ return clone(DEFAULTS); }
+    }
+    function save(){
+      try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+    }
+
+    /* ---------- core simulation ---------- */
+    function simulate(inp){
+      var initial = Math.max(0, num(inp.initial, 0));
+      var C = Math.max(0, num(inp.contribution, 0));
+      var f = FREQS.indexOf(parseInt(inp.frequency, 10)) >= 0 ? parseInt(inp.frequency, 10) : 12;
+      var r = clamp(num(inp.annualReturn, 8), -20, 40) / 100;
+      var N = clamp(Math.round(num(inp.years, 20)), 1, 40);
+      var m = COMPOUNDS.indexOf(parseInt(inp.compound, 10)) >= 0 ? parseInt(inp.compound, 10) : 12;
+      var reinvest = inp.reinvest !== false;
+      var y = clamp(num(inp.dividendYield, 1.5), 0, 20) / 100;
+      var infl = clamp(num(inp.inflation, 2.5), 0, 20) / 100;
+
+      var g = Math.pow(1 + r / m, m / f) - 1;
+      var rp = r - y;
+      var gp = Math.pow(1 + rp / m, m / f) - 1;
+      var gd = Math.pow(1 + y / m, m / f) - 1;
+
+      var bal = initial, cash = 0;
+      var cumContrib = initial, cumGrowth = 0;
+      var rows = [];
+      var cy = 0, gy = 0;
+      var n = f * N;
+      for(var p = 1; p <= n; p++){
+        var growth;
+        if(reinvest){
+          growth = bal * g; bal += growth;
+        } else {
+          var pg = bal * gp; var dv = bal * gd;
+          bal += pg; cash += dv; growth = pg + dv;
+        }
+        bal += C; cy += C; gy += growth;
+        if(p % f === 0){
+          var yr = p / f;
+          cumContrib += cy; cumGrowth += gy;
+          var total = bal + cash;
+          rows.push({ year: yr, contributedYear: cy, growthYear: gy, ending: total, real: total / Math.pow(1 + infl, yr), cumContrib: cumContrib, cumGrowth: cumGrowth, portfolio: bal, cash: cash });
+          cy = 0; gy = 0;
+        }
+      }
+      var ending = bal + cash;
+      var totalContrib = initial + C * n;
+      var totalGrowth = ending - totalContrib;
+      var real = ending / Math.pow(1 + infl, N);
+      var ear = Math.pow(1 + r / m, m) - 1;
+      return {
+        initial: initial, contribution: C, frequency: f, annualReturn: r * 100, years: N, compound: m,
+        reinvest: reinvest, dividendYield: y * 100, inflation: infl * 100,
+        ending: ending, totalContrib: totalContrib, totalGrowth: totalGrowth, real: real, realGap: ending - real,
+        cash: cash, ear: ear * 100, multiples: totalContrib > 0 ? ending / totalContrib : 0,
+        rows: rows, periods: n
+      };
+    }
+
+    /* ---------- chart ---------- */
+    function niceCeil(v){
+      if(!(v > 0)) return 100;
+      var exp = Math.pow(10, Math.floor(Math.log10(v)));
+      var f = v / exp;
+      var nice = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+      return nice * exp;
+    }
+
+    function renderChart(res){
+      var svg = $('growth-chart');
+      if(!svg) return;
+      var W = 760, H = 320, L = 66, R = 14, T = 18, B = 34;
+      var pw = W - L - R, ph = H - T - B;
+      var rows = res.rows, N = rows.length;
+      var maxVal = 0;
+      rows.forEach(function(r){ if(r.ending > maxVal) maxVal = r.ending; });
+      var scaleMax = niceCeil(maxVal * 1.02);
+      var parts = [];
+      // grid + y labels
+      for(var t = 0; t <= 4; t++){
+        var val = scaleMax * t / 4;
+        var y = T + ph - (val / scaleMax) * ph;
+        parts.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="#E9E5F4" stroke-width="1"/>');
+        parts.push('<text x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#6E6C85">' + compact(val) + '</text>');
+      }
+      parts.push('<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (W - R) + '" y2="' + (T + ph) + '" stroke="#C9C3E3" stroke-width="1.2"/>');
+      var step = N <= 10 ? 1 : (N <= 20 ? 2 : 5);
+      var slot = pw / N;
+      var barW = Math.max(3, slot * 0.62);
+      var linePts = [];
+      rows.forEach(function(r, i){
+        var cx = L + (i + 0.5) * slot;
+        var hC = (Math.min(r.cumContrib, scaleMax) / scaleMax) * ph;
+        var hG = (Math.min(r.cumGrowth, scaleMax - Math.min(r.cumContrib, scaleMax)) / scaleMax) * ph;
+        var yC = T + ph - hC;
+        var yG = yC - hG;
+        parts.push('<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + yC.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, hC).toFixed(1) + '" fill="#8FD3BE" rx="2"><title>Year ' + r.year + ' contributions ' + usd0(r.cumContrib) + '</title></rect>');
+        parts.push('<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + yG.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, hG).toFixed(1) + '" fill="#9C8BE8" rx="2"><title>Year ' + r.year + ' growth ' + usd0(r.cumGrowth) + ' · ending ' + usd0(r.ending) + '</title></rect>');
+        var yr = T + ph - (r.real / scaleMax) * ph;
+        linePts.push(cx.toFixed(1) + ',' + yr.toFixed(1));
+        if(i === 0 || (r.year % step === 0) || i === N - 1){
+          parts.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#6E6C85">Yr ' + r.year + '</text>');
+        }
+      });
+      if(linePts.length > 1){
+        parts.push('<polyline points="' + linePts.join(' ') + '" fill="none" stroke="#27263F" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>');
+      }
+      svg.innerHTML = parts.join('');
+      svg.setAttribute('aria-label', 'Stacked bar chart: projected balance grows to ' + usd0(res.ending) + ' by year ' + res.years + ', worth ' + usd0(res.real) + ' in today\'s dollars');
+    }
+
+    /* ---------- render ---------- */
+    function render(){
+      var res = simulate(state);
+      // sync controls
+      $('in-initial').value = state.initial;
+      $('in-contribution').value = state.contribution;
+      $('in-return').value = state.annualReturn;
+      $('in-inflation').value = state.inflation;
+      $('in-years').value = state.years;
+      $('years-out').textContent = state.years + (state.years === 1 ? ' yr' : ' yrs');
+      $('in-compound').value = String(state.compound);
+      $('in-reinvest').checked = state.reinvest;
+      $('in-yield').value = state.dividendYield;
+      $('yield-field').classList.toggle('disabled', state.reinvest);
+      Array.prototype.forEach.call(document.querySelectorAll('#freq-seg button'), function(b){
+        b.classList.toggle('on', parseInt(b.getAttribute('data-freq'), 10) === state.frequency);
+        b.setAttribute('aria-pressed', parseInt(b.getAttribute('data-freq'), 10) === state.frequency ? 'true' : 'false');
+      });
+
+      $('kpi-ending-label').textContent = 'Projected balance at year ' + res.years;
+      $('kpi-ending').textContent = usd0(res.ending);
+      $('kpi-ending-sub').textContent = usd0(res.totalContrib) + ' contributed + ' + usd0(res.totalGrowth) + ' growth';
+      $('kpi-badge').textContent = (res.totalContrib > 0 ? res.multiples.toFixed(2) + '× your money' : '—');
+      $('kpi-contrib').textContent = usd0(res.totalContrib);
+      $('kpi-contrib-sub').textContent = usd0(res.initial) + ' start + ' + usd0(res.contribution) + ' × ' + res.periods + ' deposits';
+      $('kpi-growth').textContent = usd0(res.totalGrowth);
+      $('kpi-growth-sub').textContent = res.reinvest ? 'All returns reinvested (DRIP on)' : 'Includes ' + usd0(res.cash) + ' cash dividends (DRIP off)';
+      $('kpi-real').textContent = usd0(res.real);
+      $('kpi-real-sub').textContent = usd0(res.realGap) + ' less than nominal at ' + pct(res.inflation, 1) + ' inflation';
+      $('kpi-ear').textContent = pct(res.ear, 2);
+      $('kpi-ear-sub').textContent = 'Effective annual rate at ' + res.compound + '× compounding';
+
+      renderChart(res);
+
+      // table
+      var body = [], foot = [];
+      res.rows.forEach(function(r){
+        body.push('<tr><td>' + r.year + '</td><td>' + usd0(r.contributedYear) + '</td><td class="g">' + usd0(r.growthYear) + '</td><td><strong>' + usd0(r.ending) + '</strong></td><td>' + usd0(r.real) + '</td></tr>');
+      });
+      $('yearly-body').innerHTML = body.join('');
+      foot.push('<tr><td>Total · ' + res.years + ' yrs</td><td>' + usd0(res.totalContrib - res.initial) + '</td><td>' + usd0(res.totalGrowth) + '</td><td>' + usd0(res.ending) + '</td><td>' + usd0(res.real) + '</td></tr>');
+      $('yearly-foot').innerHTML = foot.join('');
+      $('table-sub').textContent = res.years + ' rows · amounts in USD';
+      save();
+      window._lastRes = res;
+    }
+
+    /* ---------- summary / csv ---------- */
+    function summary(){
+      var r = window._lastRes || simulate(state);
+      var lines = [];
+      lines.push('CompoundSeed — DCA & compound growth projection');
+      lines.push('Starting amount: ' + usd0(r.initial) + ' · Contribution: ' + usd0(r.contribution) + ' × ' + (r.frequency === 52 ? 'weekly' : r.frequency === 26 ? 'every 2 weeks' : 'monthly'));
+      lines.push('Annual return: ' + pct(r.annualReturn, 1) + ' · Compounding: ' + r.compound + '×/yr · Years: ' + r.years);
+      lines.push('Dividend reinvestment: ' + (r.reinvest ? 'ON' : 'OFF (dividend yield ' + pct(r.dividendYield, 1) + ' paid as cash)') + ' · Inflation: ' + pct(r.inflation, 1));
+      lines.push('Projected balance: ' + usd0(r.ending));
+      lines.push('Total contributed: ' + usd0(r.totalContrib) + ' · Investment growth: ' + usd0(r.totalGrowth));
+      lines.push('In today\'s dollars: ' + usd0(r.real) + ' · Effective annual rate: ' + pct(r.ear, 2));
+      lines.push('Projection only — not financial advice. compoundseed (koreansumilim.github.io/dca-compound-calc/)');
+      return lines.join('\n');
+    }
+
+    function csvText(){
+      var r = window._lastRes || simulate(state);
+      var out = ['Year,Contributed this year,Growth this year,Ending balance,Ending balance in today\'s dollars'];
+      r.rows.forEach(function(x){
+        out.push([x.year, x.contributedYear.toFixed(2), x.growthYear.toFixed(2), x.ending.toFixed(2), x.real.toFixed(2)].join(','));
+      });
+      out.push(['Total', (r.totalContrib - r.initial).toFixed(2), r.totalGrowth.toFixed(2), r.ending.toFixed(2), r.real.toFixed(2)].join(','));
+      return out.join('\n');
+    }
+
+    var toastTimer = null;
+    function toast(msg){
+      var el = $('toast'); if(!el) return;
+      el.textContent = msg; el.hidden = false;
+      if(toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ el.hidden = true; }, 2200);
+    }
+    function fallbackCopy(text){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if(ok) toast('Summary copied to clipboard.');
+      }catch(e){}
+    }
+    function copyText(text){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ toast('Summary copied to clipboard.'); }, function(){ fallbackCopy(text); });
+      } else fallbackCopy(text);
+    }
+    function downloadCsv(){
+      var blob = new Blob([csvText()], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'compoundseed-dca-growth.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      toast('CSV downloaded (compoundseed-dca-growth.csv).');
+    }
+
+    function readControls(){
+      state.initial = Math.max(0, num($('in-initial').value, 0));
+      state.contribution = Math.max(0, num($('in-contribution').value, 0));
+      state.annualReturn = clamp(num($('in-return').value, 8), -20, 40);
+      state.inflation = clamp(num($('in-inflation').value, 2.5), 0, 20);
+      state.years = clamp(Math.round(num($('in-years').value, 20)), 1, 40);
+      state.compound = COMPOUNDS.indexOf(parseInt($('in-compound').value, 10)) >= 0 ? parseInt($('in-compound').value, 10) : 12;
+      state.reinvest = $('in-reinvest').checked;
+      state.dividendYield = clamp(num($('in-yield').value, 1.5), 0, 20);
+    }
+
+    function init(){
+      if(!$('in-initial')) return;
+      render();
+      var controls = document.querySelector('.controls');
+      ['input', 'change'].forEach(function(ev){
+        controls.addEventListener(ev, function(e){
+          if(e.target && e.target.id === 'in-reinvest') { /* handled below */ }
+          readControls(); render();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#freq-seg button'), function(b){
+        b.addEventListener('click', function(){
+          state.frequency = parseInt(b.getAttribute('data-freq'), 10);
+          readControls(); render();
+        });
+      });
+      $('btn-csv').addEventListener('click', downloadCsv);
+      $('btn-copy').addEventListener('click', function(){ copyText(summary()); });
+      $('btn-reset').addEventListener('click', function(){
+        state = clone(DEFAULTS);
+        try{ localStorage.removeItem(KEY); }catch(e){}
+        render();
+        toast('Reset to defaults.');
+      });
+    }
+
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+
+    /* public API for tests / debugging */
+    window.CompoundSeed = {
+      DEFAULTS: DEFAULTS,
+      simulate: simulate,
+      usd0: usd0,
+      summary: summary,
+      csvText: csvText,
+      getState: function(){ return clone(state); }
+    };
+  })();
+  </script>
+  <script src="a2hs.js"></script>
+  <script data-goatcounter="https://koreansumilim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
